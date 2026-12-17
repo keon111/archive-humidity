@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "student",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -134.1,
+      "left": 119.4,
+      "attrs": { "humidity": "54", "temperature": "20" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht2",
+      "top": -134.1,
+      "left": 220,
+      "attrs": { "humidity": "60", "temperature": "20" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht3",
+      "top": -134.1,
+      "left": 321,
+      "attrs": { "humidity": "61", "temperature": "20" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 80.75,
+      "left": 153.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 159.6,
+      "left": 234.2,
+      "attrs": { "color": "blue" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3.1", "dht1:VCC", "red", [] ],
+    [ "esp:GND.6", "dht1:GND", "black", [] ],
+    [ "esp:3V3.1", "dht2:VCC", "red", [] ],
+    [ "esp:GND.6", "dht2:GND", "black", [] ],
+    [ "esp:3V3.1", "dht3:VCC", "red", [] ],
+    [ "esp:GND.6", "dht3:GND", "black", [] ],
+    [ "esp:10", "r1:1", "orange", [] ],
+    [ "r1:2", "led1:A", "orange", [] ],
+    [ "led1:C", "esp:GND.6", "black", [] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "dht2:SDA", "esp:6", "blue", [ "v0" ] ],
+    [ "dht3:SDA", "esp:7", "purple", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
